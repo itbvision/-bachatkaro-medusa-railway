@@ -232,6 +232,14 @@ module.exports = defineConfig({
               reply_to: "contact@bachatkaro.pk",
             },
           },
+          // Admin notification bell. Product import/export send to "feed";
+          // without a provider for it the import's last step throws and the
+          // whole import is reported as failed.
+          {
+            resolve: "@medusajs/medusa/notification-local",
+            id: "local",
+            options: { channels: ["feed"] },
+          },
         ],
       },
     },
