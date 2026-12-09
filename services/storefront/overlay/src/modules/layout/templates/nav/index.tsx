@@ -43,22 +43,24 @@ export default async function Nav() {
         </div>
       </div>
 
-      {/* Phones/tablets: logo + tools, then area, then search. Large screens: one row. */}
+      {/* Phones/tablets: logo + tools, then area, then search. Extra-large screens (1280px+): one row; at 1024px the row is too tight and the tools overlapped the search box. */}
       <div className="bk-wrap flex flex-wrap items-center gap-x-3 gap-y-2 py-2">
         <LocalizedClientLink href="/" aria-label="Bachat Karo - home" className="order-1 shrink-0">
           <Image src="/brand/bachatkaro-logo.png" alt="Bachat Karo" width={831} height={163}
-                 priority className="h-9 w-auto sm:h-10 lg:h-12" />
+                 priority className="h-9 w-auto sm:h-10 xl:h-12" />
         </LocalizedClientLink>
-        <div className="order-2 ml-auto flex items-center gap-2 lg:order-5 lg:ml-0">
+        <div className="order-2 ml-auto flex shrink-0 items-center gap-2 xl:order-5 xl:ml-0">
           <LanguageSwitcher locale={locale} />
           <Suspense fallback={<span className="inline-block min-h-11 min-w-11" />}>
             <CartButton />
           </Suspense>
         </div>
-        <div className="order-3 w-full md:w-80 md:flex-none lg:w-96">
+        {/* Line break below xl: area + search always start a new row. */}
+        <div aria-hidden="true" className="order-2 h-0 basis-full xl:hidden" />
+        <div className="order-3 w-full md:w-96 md:flex-none xl:w-96">
           <AreaSelector label={t("nav.deliverTo")} areas={areas} current={area} />
         </div>
-        <div className="order-4 w-full md:min-w-0 md:flex-1">
+        <div className="order-4 w-full md:w-auto md:min-w-0 md:flex-1">
           <SearchBox
             placeholder={t("nav.search")}
             labels={{ label: t("search.label"), none: t("search.none"), seeAll: t("search.seeAll") }}

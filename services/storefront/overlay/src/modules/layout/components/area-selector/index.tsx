@@ -20,7 +20,7 @@ export default function AreaSelector({
            strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" />
       </svg>
-      <span className="text-xs text-stone-600">{label}</span>
+      <span className="shrink-0 whitespace-nowrap text-xs text-stone-600">{label}</span>
       <select
         value={current}
         disabled={pending}
@@ -28,7 +28,7 @@ export default function AreaSelector({
           document.cookie = `${AREA_COOKIE}=${e.target.value}; path=/; max-age=31536000; samesite=lax`
           start(() => router.refresh())
         }}
-        className="min-h-11 flex-1 bg-transparent text-sm font-bold text-bk-navy outline-none"
+        className="min-h-11 min-w-0 flex-1 truncate bg-transparent text-sm font-bold text-bk-navy outline-none"
       >
         {areas.map((a) => (<option key={a.id} value={a.id}>{a.label}</option>))}
       </select>
